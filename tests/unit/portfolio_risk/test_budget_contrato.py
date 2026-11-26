@@ -112,3 +112,34 @@ def test_optimizer_reports_its_numbers() -> None:
     assert best.expected_return == pytest.approx(0.5 * 0.10 + 0.5 * 0.04)
     assert best.cvar95 == pytest.approx(-(0.5 * 0.10 + 0.5 * 0.04))
     assert best.by_exchange == {"x": pytest.approx(0.5)}
+
+
+@pytest.mark.parametrize("cvar_limit", [0.0, 1.0, 1.5])
+def test_optimizer_rejects_a_cvar_limit_outside_zero_one(cvar_limit: float) -> None:
+    with pytest.raises(ValueError, match="cvar_limit en"):
+        b.optimize_budget({"a": np.zeros(20)}, {"a": "x"}, caps={}, cvar_limit=cvar_limit)
+
+
+def test_optimizer_accepts_a_zero_hurdle_and_rejects_a_negative_one() -> None:
+    best = b.optimize_budget({"a": np.zeros(20)}, {"a": "x"}, caps={}, cvar_limit=0.1, hurdle=0.0)
+    assert best.cash == pytest.approx(1.0)  # empate a cero: gana el efectivo
+    with pytest.raises(ValueError, match="hurdle no negativo"):
+        b.optimize_budget({"a": np.zeros(20)}, {"a": "x"}, caps={}, cvar_limit=0.1, hurdle=-0.01)
+
+
+def test_optimizer_keeps_searching_after_an_allocation_that_breaks_the_limit() -> None:
+    """La rejilla recorre primero las de «b», que rompen el CVaR; la mejor está más adelante."""
+    scenarios = {
+        "a": np.full(100, 0.08),  # segura y por encima del hurdle
+        "b": np.array([-0.90] * 5 + [0.50] * 95),  # rinde más, pero su cola es enorme
+    }
+    best = b.optimize_budget(scenarios, {"a": "x", "b": "y"}, caps={}, cvar_limit=0.05)
+    assert best.weights["a"] == pytest.approx(1.0 - best.weights["b"])
+    assert best.weights["a"] >= 0.9
+
+
+def test_optimizer_breaks_ties_by_keeping_the_first_allocation_of_the_grid() -> None:
+    """Dos estrategias idénticas empatan en retorno y efectivo: se queda la primera encontrada."""
+    same = np.full(50, 0.10)
+    best = b.optimize_budget({"a": same, "b": same}, {"a": "x", "b": "x"}, caps={}, cvar_limit=0.5)
+    assert best.weights == {"a": pytest.approx(0.0), "b": pytest.approx(1.0)}

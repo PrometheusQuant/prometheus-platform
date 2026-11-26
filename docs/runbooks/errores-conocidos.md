@@ -298,3 +298,24 @@ marca **Resuelto**, con el PR que lo arregló. No se borra: queda como historia.
 
   **Resuelto.**
 - **Prevención:** el informe de calidad cuenta los precios fuera de rango en cada construcción.
+
+## KE-024: los mutantes de `gold.validate` se colgaban y contaban como detectados
+
+- **Síntoma:** `make mutation` se queda parado en los mutantes de `gold.validate`. Los procesos
+  `mutmut: …gold.x_validate__mutmut_N` siguen vivos varios minutos con 0 % de CPU (en
+  `futex_wait_queue`) y terminan como `timeout`. La medición del 25-nov se quedó horas en 1622/2900.
+- **Causa:** mutmut 3 crea cada mutante con `fork()` desde el proceso que ya ejecutó todas las
+  pruebas para medir tiempos. polars tenía ahí su pool de hilos creado, y los hilos no sobreviven
+  a un `fork`. En el hijo, la primera operación paralela de polars espera a un hilo que no existe.
+  El límite de mutmut es de **tiempo de CPU**, así que un proceso dormido no lo alcanza hasta el
+  tope de reloj. Lo grave es que `timeout` cuenta como detectado: sobrevivientes reales inflaban
+  el score. Los «timeout espurios» que PQ-99 atribuyó a la lentitud (`timeout_constant`) eran,
+  muy probablemente, este mismo cuelgue.
+- **Arreglo:** `process_isolation = "forkserver"` en `[tool.mutmut]`. Los procesos se crean desde
+  un servidor que solo importa y recolecta las pruebas, sin ejecutar polars. Con esto, el mutante
+  `gold.x_validate__mutmut_10` pasa de colgarse a resolverse en segundos.
+
+  **Resuelto** (PQ-121).
+- **Prevención:** si `make mutation` se para, mirar la CPU de los procesos `mutmut:`. Si están a
+  0 % no es lentitud sino un cuelgue, y el informe no es fiable. No subir `timeout_constant` para
+  taparlo.

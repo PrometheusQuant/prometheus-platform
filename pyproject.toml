@@ -198,6 +198,10 @@ source_paths = [
 ]
 also_copy = ["src/prometheus_platform/", "tests/", "docs/"]
 pytest_add_cli_args = ["--no-cov", "-p", "no:cacheprovider"]
+# polars no sobrevive a un fork con su pool de hilos ya creado: los mutantes de gold se colgaban
+# sin CPU y salían «timeout» (contados como detectados) aunque sobrevivieran. El forkserver crea
+# los procesos desde uno limpio que no ha ejecutado pruebas (PQ-121).
+process_isolation = "forkserver"
 # Con 8 procesos en paralelo las pruebas de gold superan el tiempo estimado y salían «timeout»
 # espurios (contados como detectados). 10 s fijos de margen los reclasifican.
 timeout_constant = 10.0
