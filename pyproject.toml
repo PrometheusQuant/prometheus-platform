@@ -204,5 +204,7 @@ timeout_constant = 10.0
 pytest_add_cli_args_test_selection = [
     "tests/unit/portfolio_risk/",
     "tests/unit/research/test_validation.py",
+    "tests/unit/research/test_validation_contrato.py",
+    "tests/unit/research/test_validation_method.py",
     "tests/unit/data_platform/test_gold.py",
 ]

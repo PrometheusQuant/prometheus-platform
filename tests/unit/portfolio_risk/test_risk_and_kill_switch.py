@@ -21,6 +21,7 @@ from prometheus_platform.domain.model import InstrumentId, Side, Signal, Venue
 from prometheus_platform.ops.settings import Settings
 from prometheus_platform.portfolio_risk.kill_switch import KillSwitch, enforce
 from prometheus_platform.portfolio_risk.risk import (
+    Breach,
     Leg,
     PendingOrder,
     PortfolioSnapshot,
@@ -505,3 +506,16 @@ def test_journal_isolates_a_truncated_last_line_and_rejects_wrong_types(tmp_path
 def test_infinite_limits_are_rejected() -> None:
     with pytest.raises(ValidationError):
         Settings(risk_max_notional_total_usd=float("inf"))
+
+
+def test_enforce_returns_false_and_joins_every_severe_reason(tmp_path: Path) -> None:
+    journal = InMemoryEventJournal()
+    switch = KillSwitch(tmp_path / "KILL_SWITCH", FixedClock(), journal)
+    mild = Breach("aviso", "solo se registra", trips_kill_switch=False)
+    assert enforce([mild], switch, journal, FixedClock()) is False
+    severe = [
+        Breach("a", "uno", trips_kill_switch=True),
+        Breach("b", "dos", trips_kill_switch=True),
+    ]
+    assert enforce(severe, switch, journal, FixedClock()) is True
+    assert (switch.state() or {})["reason"] == "a: uno; b: dos"

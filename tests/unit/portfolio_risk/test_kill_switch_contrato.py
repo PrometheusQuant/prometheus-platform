@@ -201,3 +201,46 @@ def test_si_el_diario_falla_al_disparar_la_bandera_queda_sin_registrar(tmp_path:
         "kill_switch_tripped",
         "kill_switch_journal_failed",
     ]
+
+
+# --- PQ-121: lo que aún sobrevivía en la medición del 25-nov ----------------------------------
+
+
+def test_trip_crea_todas_las_carpetas_que_falten(tmp_path: Path) -> None:
+    switch = KillSwitch(tmp_path / "a" / "b" / "KILL_SWITCH", Clock(), InMemoryEventJournal())
+    assert switch.trip("prueba")
+    assert switch.active
+
+
+def test_sin_diario_la_bandera_original_ya_tiene_600_y_texto_legible(tmp_path: Path) -> None:
+    """Si el diario falla no se reescribe la bandera: lo que se ve es lo que escribió trip()."""
+    journal = FailingJournal()
+    journal.fail = True
+    switch = _switch(tmp_path, journal)
+    assert switch.trip("pérdida diaria")
+    assert stat.S_IMODE(switch.flag_path.stat().st_mode) == 0o600
+    assert '"pérdida diaria"' in switch.flag_path.read_text(encoding="utf-8")  # sin \\u00e9
+
+
+def test_al_marcar_registrada_la_bandera_conserva_el_texto_legible(tmp_path: Path) -> None:
+    switch = _switch(tmp_path)
+    assert switch.trip("pérdida diaria")
+    texto = switch.flag_path.read_text(encoding="utf-8")
+    assert '"journaled": true' in texto
+    assert '"pérdida diaria"' in texto
+
+
+def test_una_bandera_directorio_se_registra_sin_romper_observe(tmp_path: Path) -> None:
+    journal = InMemoryEventJournal()
+    switch = _switch(tmp_path, journal)
+    switch.flag_path.mkdir(parents=True)
+    assert switch.observe()
+    assert switch.flag_path.is_dir()  # no se sustituye por un archivo
+    assert [type(e) for e in journal.replay()] == [KillSwitchTripped]
+
+
+def test_reset_de_un_directorio_explica_que_hacer(tmp_path: Path) -> None:
+    switch = _switch(tmp_path)
+    switch.flag_path.mkdir(parents=True)
+    with pytest.raises(IsADirectoryError, match="es un directorio: bórralo a mano"):
+        switch.reset("david")
