@@ -83,7 +83,14 @@ liquidaciones), di la que se ve en pantalla.
 
 ### Bloque 1 · Pitch (0:00–1:00)
 
-**Pantalla:** el pitch, de la portada al problema y la evidencia.
+**Pantalla:** el pitch (<https://claude.ai/artifact/6VNs6g18vPnJ1jg1oLy1tT>), en pantalla completa.
+Cada párrafo va con una diapositiva; pasa a la siguiente al empezar el párrafo.
+
+| Frase | Diapositiva |
+|---|---|
+| «Hola, soy David…» y el primer párrafo | 2 · «El problema» (se abre con `#slide-2`) |
+| «PrometheusQuant hace lo contrario…» | 4 · «Nuestra respuesta»: los seis pasos del protocolo |
+| «El resultado es honesto…» | 7 · «Dos estrategias llegaron. Ninguna pasó.» |
 
 > Hola, soy David, de PrometheusQuant. En cripto es muy fácil engañarse: pruebas cien variantes de
 > una estrategia, te quedas con la que mejor salió en el pasado, olvidas las comisiones y crees que
@@ -98,8 +105,12 @@ liquidaciones), di la que se ve en pantalla.
 
 ### Bloque 2 · Segmento de mercado y propuesta de valor (1:00–2:00)
 
-**Pantalla:** las diapositivas del modelo de negocio y la curva de valor
-(`docs/academico/img/curva-de-valor.png`).
+**Pantalla:** el mismo pitch, en las dos diapositivas del final, hechas para este video.
+
+| Frase | Diapositiva |
+|---|---|
+| «¿Para quién es?…» (primer párrafo) | 16 · «Para quién es»: segmento de hoy e hipótesis |
+| «¿Qué alternativas tiene?…» (segundo párrafo) | 17 · «Decir que no, antes de poner dinero»: la tabla de alternativas |
 
 > ¿Para quién es? Nuestro segmento hoy es concreto: el inversor cuantitativo minorista que opera
 > con capital propio y pequeño, menos de mil dólares, en un exchange como Binance, y que quiere
