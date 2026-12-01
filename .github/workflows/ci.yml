@@ -54,7 +54,7 @@ jobs:
       - name: Construir la imagen
         run: docker build -t pq-dashboard:ci .
       - name: SBOM CycloneDX de la imagen (PQ-81)
-        uses: anchore/sbom-action@v0.24.3
+        uses: anchore/sbom-action@v0.24.4
         with:
           image: pq-dashboard:ci
           format: cyclonedx-json
