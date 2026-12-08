@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help setup lint format typecheck arch test check audit mutation docs docs-build dashboard report informe-semanal poster e2e screenshots orquestador skills
+.PHONY: help setup lint format typecheck arch test check audit mutation docs docs-build dashboard report informe-semanal poster e2e screenshots orquestador mlflow-ui skills
 
 help: ## Muestra esta ayuda
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
@@ -52,6 +52,12 @@ orquestador: ## Interfaz de Dagster en http://127.0.0.1:3000: assets del lakehou
 	mkdir -p data/.dagster
 	DAGSTER_HOME=$(CURDIR)/data/.dagster uv run dagster dev \
 		-m prometheus_platform.api.orquestacion.definitions -h 127.0.0.1 -p 3000
+
+mlflow-ui: ## Interfaz de MLflow en http://127.0.0.1:5000, misma versión que uv.lock y sobre una copia de la base (KE-024)
+	mkdir -p data/.mlflow-ui
+	cp data/mlflow/mlflow.db data/.mlflow-ui/mlflow.db
+	MLFLOW_DISABLE_AGENT_HINT=1 uvx --from "mlflow==$$(uv run --no-sync python -c 'import mlflow; print(mlflow.__version__)')" \
+		mlflow ui --backend-store-uri sqlite:///$(CURDIR)/data/.mlflow-ui/mlflow.db -h 127.0.0.1 -p 5000
 
 informe-semanal: ## PDF del paper trading de la última semana ISO terminada (PQ-85)
 	uv run pq paper weekly-report --pdf

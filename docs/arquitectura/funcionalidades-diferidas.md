@@ -16,7 +16,7 @@ reactivaría. Las decisiones grandes tienen su ADR; aquí está la lista complet
 | Carry siempre activo en BTC y ETH | Pendiente de pre-registro | Surgió al mirar los resultados de H1 ([decisión](../estrategias/01-carry/decision.md)) | Su propio pre-registro |
 | Estrategia de Polymarket (épica PQ-11) | Después del carry | Orden de [ADR-0005](../adr/0005-orden-de-estrategias.md) | Carry en paper trading |
 | Agentes LLM y sentimiento (CryptoBERT) | Después de las estrategias base | Son capas encima de estrategias que ya funcionen (ADR-0005) | Una estrategia en vivo a la que aportar una señal |
-| Servidor completo de MLflow (con UI) | Usamos `mlflow-skinny` + SQLite | El paquete completo exige `pyarrow < 24`; nosotros usamos la 26 | Que MLflow acepte pyarrow ≥ 26; mientras tanto, la UI se abre con `uvx mlflow ui` |
+| Servidor completo de MLflow (con UI) | Usamos `mlflow-skinny` + SQLite | El paquete completo exige `pyarrow < 24`; nosotros usamos la 26 | Que MLflow acepte pyarrow ≥ 26; mientras tanto, la UI se abre con `make mlflow-ui` |
 | CLI y skills de Spec Kit | Descartado | Chocan con nuestras ramas y duplicarían Jira ([ADR-0008](../adr/0008-spec-kit-solo-para-historias-grandes.md)) | — |
 | Migración a Zensical | Diferido | Aún está en 0.0.x ([ADR-0007](../adr/0007-mkdocs-material-para-la-documentacion.md)) | Una versión estable que construya el sitio sin advertencias |
 | Infraestructura como código (Terraform) | Fase 1 de `deploy/` | No hay servidores que describir: todo corre en local | El primer VPS |
