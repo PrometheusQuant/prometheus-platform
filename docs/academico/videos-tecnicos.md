@@ -18,10 +18,24 @@ Formato: solo voz, sin cámara, grabado con OBS (preparación en [Feria: póster
 3. **Pestañas abiertas en el navegador, en este orden:**
    - video 1: esta página (diagrama de ML), el
      [estudio del modelo predictivo](../investigacion/2026-10-30-modelo-predictivo-funding.md),
-     MLflow (experimento `funding-model`) y el dashboard en «¿Qué predice hoy? Funding en vivo»;
+     MLflow ya preparado (paso 4) y el dashboard en «¿Qué predice hoy? Funding en vivo»;
    - video 2: esta página (diagramas del agente), el código
      `src/prometheus_platform/api/paper/assistant.py` en el editor y una terminal.
-4. **Demo del agente en la terminal** (no hay clave de la API de Claude en la máquina; ver abajo):
+4. **MLflow preparado.** MLflow 3 abre cada experimento en una vista de trazas de IA generativa,
+   que aquí está vacía. Los ensayos están en la vista de *runs*:
+   1. Abre <http://127.0.0.1:5000/#/experiments/2/runs>: «Training runs» del experimento
+      `funding-model`, con «45 matching runs» abajo. Son tres ejecuciones del estudio de 15 runs
+      cada una: v1, v2 con el error y v2 corregida.
+   2. En el buscador pega `tags.hypothesis = 'clasificacion' and tags.target_mode = 'residual'` y
+      pulsa Enter: quedan 14 (cada modelo aparece dos veces, porque el error de la v2 solo afectaba a
+      la regresión).
+   3. «Columns» → marca `auc` y `f1` en *Metrics*. Haz clic en el encabezado `auc` para ordenar de
+      mayor a menor: arriba `random_forest:tuned` con 0,977 y abajo `regla_s9:default` con 0,882.
+   4. Cierra el panel «MLflow Assistant» con la X para que la tabla ocupe la pantalla.
+
+   Prepáralo antes de grabar. En el video basta con mostrar los 45 runs (paso 1) y luego la tabla
+   filtrada (pasos 2 y 3).
+5. **Demo del agente en la terminal** (no hay clave de la API de Claude en la máquina; ver abajo):
 
    ```bash
    cd ~/code/prometheus-platform && git pull
@@ -57,7 +71,7 @@ flowchart LR
 | 0:00–0:20 | «PrometheusQuant es una plataforma de investigación de trading de criptomonedas. En los contratos perpetuos, cada ocho horas una parte del mercado le paga a la otra una tasa llamada *funding*. Saber cuándo esa tasa va a ser alta dice cuándo conviene entrar a nuestra estrategia, el *carry*. Eso intenta predecir el modelo.» | El diagrama del pipeline |
 | 0:20–0:50 | «Los datos vienen de Binance: velas y funding de cinco monedas. Pasan por un lakehouse de tres capas con controles de duplicados, huecos y atípicos. De ahí salen 23 628 liquidaciones con 13 variables *point-in-time*, o sea, sin información que no existía en ese momento: la tasa y sus rezagos, sus medias móviles, el *basis* contra el spot y la volatilidad. El análisis exploratorio mostró que la tasa es muy persistente, con correlación de 0,83 entre liquidaciones seguidas: el rival a batir es repetir la tasa actual.» | Recorre el diagrama de izquierda a derecha |
 | 0:50–1:35 | «Es aprendizaje supervisado con dos tareas: regresión, para predecir la próxima tasa, y clasificación, para saber si superará el 20 % anual, el umbral de entrada. Comparamos Ridge, Random Forest, Gradient Boosting y regresión logística contra dos baselines ingenuos. Sin redes neuronales: con unas 24 000 filas tabulares, los árboles son el estado del arte y se auditan mejor. La validación es *walk-forward*: cinco pliegues en orden temporal, entrenando siempre con el pasado, con un hueco antes del futuro. Los hiperparámetros salen de un GridSearch anidado dentro de cada pliegue, y el recorte de colas usa solo cuantiles del entrenamiento. Todo para que no se filtre el futuro, el error más común en finanzas.» | El estudio, secciones 5.1 y 5.2 |
-| 1:35–2:15 | «La primera regresión perdió contra la persistencia: no podía reproducir los picos extremos. La reformulamos para predecir el **cambio** sobre la tasa actual y ahí gana, aunque poco: un 0,7 % menos de error, significativo con el test de Diebold-Mariano, p = 0,043. Donde el modelo sí aporta es en clasificación: el Random Forest sube el AUC de 0,882 de la regla simple a 0,977, y baja los falsos positivos de 972 a 505, casi la mitad de entradas malas. Cada ejecución queda en MLflow, 45 en este estudio. No borramos las malas: cuentan en la corrección por pruebas múltiples.» | Tablas de 5.3 y curva ROC; luego MLflow con el experimento `funding-model` |
+| 1:35–2:15 | «La primera regresión perdió contra la persistencia: no podía reproducir los picos extremos. La reformulamos para predecir el **cambio** sobre la tasa actual y ahí gana, aunque poco: un 0,7 % menos de error, significativo con el test de Diebold-Mariano, p = 0,043. Donde el modelo sí aporta es en clasificación: el Random Forest sube el AUC de 0,882 de la regla simple a 0,977, y baja los falsos positivos de 972 a 505, casi la mitad de entradas malas. Cada ejecución queda en MLflow, 45 en este estudio. No borramos las malas: cuentan en la corrección por pruebas múltiples.» | Tablas de 5.3 y curva ROC; luego MLflow: los 45 runs y la tabla filtrada con `auc` y `f1` (paso 4) |
 | 2:15–3:00 | «En el dashboard, el clasificador se aplica a las liquidaciones de hoy [lee lo que muestre la página]. Para cada moneda explicamos por qué: cuánto cambiaría la probabilidad si cada variable tuviera su valor típico. Lo hicimos con permutación y sustitución, no con SHAP, porque SHAP trae dependencias frágiles en el servidor ARM. *(opcional)* También vigilamos el drift: PSI para los datos y error de calibración para el modelo. Una decisión clave: el modelo todavía **no** decide operaciones. Usarlo en la estrategia es una hipótesis nueva, que pre-registramos y archivamos, porque desde 2025 el funding no llega al umbral.» | «¿Qué predice hoy?»; abre «Por qué predice esto para cada moneda» |
 
 ## Video 2 · IA: el asistente `/pregunta` del bot de Telegram
