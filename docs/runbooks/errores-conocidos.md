@@ -64,7 +64,7 @@ marca **Resuelto**, con el PR que lo arregló. No se borra: queda como historia.
 ### KE-005: MLflow completo exige `pyarrow < 24`
 
 - **Workaround:** `mlflow-skinny` (cliente de tracking) + SQLite. La interfaz se abre aparte con
-  `uvx mlflow ui --backend-store-uri sqlite:///data/mlflow/mlflow.db`.
+  `make mlflow-ui` (nunca con `uvx mlflow ui` a secas: ver KE-024).
 
 ### KE-006: el almacén en archivos de MLflow está en mantenimiento
 
@@ -298,3 +298,20 @@ marca **Resuelto**, con el PR que lo arregló. No se borra: queda como historia.
 
   **Resuelto.**
 - **Prevención:** el informe de calidad cuenta los precios fuera de rango en cada construcción.
+
+## KE-024: `uvx mlflow ui` sin versión migra la base y el proyecto deja de abrirla
+
+- **Síntoma:** después de abrir la interfaz, cualquier `pq research …` o `MlflowClient` falla con
+  «Detected out-of-date database schema (found version …, but expected …)».
+- **Causa:** `uvx mlflow ui` baja la **última** versión de MLflow, que al arrancar migra el esquema
+  de `data/mlflow/mlflow.db` hacia adelante. El `mlflow-skinny` del `uv.lock` es más viejo y no
+  reconoce el esquema nuevo. Pasó el 2026-12-08 al preparar el video técnico de ML: la 3.18.0
+  migró una base de la 3.17.2.
+- **Arreglo:** las migraciones de esa vez solo añadían tablas y columnas, así que se revirtieron con
+  el `alembic downgrade` de la versión nueva hasta la revisión que espera la del lock, primero en
+  una copia. Se comprobó que los 81 runs y sus métricas, parámetros y etiquetas seguían iguales
+  antes de reemplazar la base.
+
+  **Resuelto.**
+- **Prevención:** `make mlflow-ui` fija la versión del `uv.lock` y abre la interfaz sobre una copia
+  (`data/.mlflow-ui/`), así que la base real nunca se migra.

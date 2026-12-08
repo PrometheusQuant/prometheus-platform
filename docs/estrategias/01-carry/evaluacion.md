@@ -7,7 +7,7 @@
   backtest) y la enmienda 2 (corrección del apalancamiento 1x, declarada antes de esta evaluación)
 - **Reproducir:** `pq silver build --symbol <S>` para los 5 símbolos y luego
   `pq research carry --hypothesis H1` y `--hypothesis H2`. Los ensayos quedan en MLflow
-  (`data/mlflow/mlflow.db`; se ven con `uvx mlflow ui --backend-store-uri sqlite:///data/mlflow/mlflow.db`).
+  (`data/mlflow/mlflow.db`; se ven con `make mlflow-ui`).
 
 ## Reejecución del 2026-11-24 (enmienda 3): resultados vigentes
 
