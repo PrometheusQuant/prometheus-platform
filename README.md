@@ -1,5 +1,14 @@
 # PrometheusQuant Platform
 
+> **EN —** An open-source, multi-strategy research and paper-trading platform for a small quant
+> team, built in hexagonal Python with a Dagster + DuckDB lakehouse. Every strategy goes through the
+> same anti-overfitting protocol: all trials are logged (107 so far), validation is purged, the
+> Sharpe ratio is deflated for the number of trials, overfitting is estimated with PBO, and the
+> final test on unseen data is used **once**. The honest result so far: two strategies passed
+> development and failed the unseen-data test, so **none trades real money**. That is the protocol
+> working as designed. See the [public results page](https://prometheusquant.github.io/prometheus-platform/resultados/)
+> (every figure is generated from repository artifacts).
+
 Plataforma de trading **multiestrategia** para un equipo pequeño de quants: ingesta de datos,
 investigación, backtesting con controles contra el sobreajuste, paper trading y ejecución en vivo.
 Es también el Proyecto Integrador de la carrera (Ciencias de Datos / Ingeniería Industrial), pero
@@ -18,10 +27,10 @@ Orden de implementación acordado (ver [ADR-0005](docs/adr/0005-orden-de-estrate
 
 | # | Estrategia | Debilidad del mercado | Estado |
 |---|---|---|---|
-| 1 | Carry de funding en perpetuos (delta neutral) | Demanda minorista de apalancamiento que mantiene el funding positivo | Pendiente |
-| 2 | Tendencia con *volatility targeting* (BTC/ETH) | Subreacción y tendencias persistentes en cripto | Pendiente |
-| 3 | Mercados de predicción (Polymarket, maker) | Sesgo favorito–longshot; riesgo no correlacionado con cripto | Pendiente |
-| 4 | Capas de ML y sentimiento | Meta-labeling y régimen como filtros, no como fuente de alfa | Pendiente |
+| 1 | Carry de funding en perpetuos (delta neutral) | Demanda minorista de apalancamiento que mantiene el funding positivo | Pasó el desarrollo y se descartó en la prueba final; sigue en paper trading como demostración ([resultados](https://prometheusquant.github.io/prometheus-platform/resultados/)) |
+| 2 | Tendencia con *volatility targeting* (BTC/ETH) | Subreacción y tendencias persistentes en cripto | Pasó el desarrollo y se descartó en la prueba final ([resultados](https://prometheusquant.github.io/prometheus-platform/resultados/)) |
+| 3 | Mercados de predicción (Polymarket, maker) | Sesgo favorito–longshot; riesgo no correlacionado con cripto | Descartada en el desarrollo ([resultados](https://prometheusquant.github.io/prometheus-platform/resultados/)) |
+| 4 | Capas de ML y sentimiento | Meta-labeling y régimen como filtros, no como fuente de alfa | Momentum transversal y filtro de sentimiento descartados en el desarrollo ([resultados](https://prometheusquant.github.io/prometheus-platform/resultados/)) |
 
 El fundamento de cada decisión está en la investigación:
 [`docs/investigacion/`](docs/investigacion/).
