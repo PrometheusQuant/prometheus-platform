@@ -65,6 +65,10 @@ orquestacion = [
 
 [tool.uv]
 default-groups = ["dev", "docs", "dashboard", "orquestacion"]
+# orjson 3.13.0 (la última publicada) tiene 4 CVE sin versión corregida (PYSEC-2026-4403 a 4406).
+# Solo llega por ccxt, que lo importa si existe y si no usa el json estándar. El marcador nunca
+# se cumple, así que orjson no se instala. Revertir cuando salga una versión corregida (PQ-132).
+override-dependencies = ["orjson; sys_platform == 'never'"]
 
 [build-system]
 requires = ["hatchling"]
