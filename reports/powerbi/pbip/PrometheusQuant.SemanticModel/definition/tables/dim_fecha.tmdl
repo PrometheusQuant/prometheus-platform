@@ -1,0 +1,88 @@
+/// Calendario continuo que cubre todas las fechas de los hechos.
+table dim_fecha
+	lineageTag: ac9ce6f2-7c0f-5e3f-8764-6265b695ecf0
+	dataCategory: Time
+
+	/// Día calendario UTC (clave)
+	column fecha
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 871d6b54-9c6d-52cd-a94f-3cafacde7133
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Año
+	column anio
+		dataType: int64
+		formatString: #,0
+		lineageTag: a56636e5-5b6a-560e-a135-6f7db224e8ba
+		summarizeBy: none
+		sourceColumn: anio
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Trimestre (1-4)
+	column trimestre
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7b4a3342-11ea-52c2-b38b-61bb98a1e554
+		summarizeBy: none
+		sourceColumn: trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Mes (1-12)
+	column mes
+		dataType: int64
+		formatString: #,0
+		lineageTag: b64e1cab-2b61-5710-a8d2-6360abe2b022
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Nombre del mes en español
+	column nombre_mes
+		dataType: string
+		lineageTag: cfe75260-2619-5a1f-a7f7-a7e625197a47
+		summarizeBy: none
+		sourceColumn: nombre_mes
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Día de la semana en español
+	column dia_semana
+		dataType: string
+		lineageTag: cb1f4481-f98c-5958-a7f9-a8c02e35186c
+		summarizeBy: none
+		sourceColumn: dia_semana
+
+		annotation SummarizationSetBy = Automatic
+
+	/// «desarrollo» antes del 2024-07-01; «holdout» desde esa fecha
+	column periodo
+		dataType: string
+		lineageTag: 205cfc84-8174-5c7f-aea8-6d7b1c7e8f88
+		summarizeBy: none
+		sourceColumn: periodo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_fecha = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(Carpeta & "dim_fecha.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    // Los nulos llegan como texto vacío: se convierten en null antes de tipar.
+				    SinVacios = Table.TransformColumns(
+				        Encabezados, {}, each if _ = "" then null else _),
+				    Tipado = Table.TransformColumnTypes(SinVacios, {{"fecha", type date}, {"anio", Int64.Type}, {"trimestre", Int64.Type}, {"mes", Int64.Type}, {"nombre_mes", type text}, {"dia_semana", type text}, {"periodo", type text}}, "en-US")
+				in
+				    Tipado
+
+	annotation PBI_ResultType = Table

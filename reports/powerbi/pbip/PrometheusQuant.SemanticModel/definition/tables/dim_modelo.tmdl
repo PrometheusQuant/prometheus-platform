@@ -1,0 +1,64 @@
+/// Modelos del funding: regresión del nivel/residuo y clasificación del régimen.
+table dim_modelo
+	lineageTag: d2cacfe5-aae5-5776-9f23-22172cf45465
+
+	/// Tarea/algoritmo/ajuste, p. ej. clasificacion/random_forest/ajustado
+	column modelo_id
+		dataType: string
+		lineageTag: 3375f934-f5a6-57a5-b106-8f7f295aeb33
+		summarizeBy: none
+		sourceColumn: modelo_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// regresion o clasificacion
+	column tarea
+		dataType: string
+		lineageTag: 1d964e42-6f16-5ce8-9837-f4862d601b5c
+		summarizeBy: none
+		sourceColumn: tarea
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Nombre del algoritmo
+	column algoritmo
+		dataType: string
+		lineageTag: fbedb8bf-5245-563b-8806-9b32f3712e2a
+		summarizeBy: none
+		sourceColumn: algoritmo
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Si se ajustaron hiperparámetros con GridSearch
+	column ajustado
+		dataType: boolean
+		lineageTag: 14238464-a868-54b0-88f6-7efb846f226d
+		summarizeBy: none
+		sourceColumn: ajustado
+
+		annotation SummarizationSetBy = Automatic
+
+	/// residual o level: qué se predice
+	column formulacion
+		dataType: string
+		lineageTag: 6e79664b-87a2-556a-b648-cf1c0d1c9aac
+		summarizeBy: none
+		sourceColumn: formulacion
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_modelo = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(Carpeta & "dim_modelo.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    // Los nulos llegan como texto vacío: se convierten en null antes de tipar.
+				    SinVacios = Table.TransformColumns(
+				        Encabezados, {}, each if _ = "" then null else _),
+				    Tipado = Table.TransformColumnTypes(SinVacios, {{"modelo_id", type text}, {"tarea", type text}, {"algoritmo", type text}, {"ajustado", type logical}, {"formulacion", type text}}, "en-US")
+				in
+				    Tipado
+
+	annotation PBI_ResultType = Table

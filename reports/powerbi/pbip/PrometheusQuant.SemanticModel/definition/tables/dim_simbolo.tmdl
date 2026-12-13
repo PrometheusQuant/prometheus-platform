@@ -1,0 +1,55 @@
+/// Pares negociados y la hipótesis pre-registrada que los usa.
+table dim_simbolo
+	lineageTag: 50f4fa1b-98d4-5860-8b36-d50584d6cb21
+
+	/// Par en Binance, p. ej. SOLUSDT (clave)
+	column simbolo
+		dataType: string
+		lineageTag: 943bf233-85a6-58e0-9a0e-4b37f3d0f8b4
+		summarizeBy: none
+		sourceColumn: simbolo
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Activo base, p. ej. SOL
+	column activo_base
+		dataType: string
+		lineageTag: ce88a6fc-430f-55d8-836e-4f001a7f91fe
+		summarizeBy: none
+		sourceColumn: activo_base
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Activo de cotización, p. ej. USDT
+	column activo_cotizado
+		dataType: string
+		lineageTag: de4b0d36-b8c5-5989-a48d-672aa23f46df
+		summarizeBy: none
+		sourceColumn: activo_cotizado
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Hipótesis del carry que lo incluye (H1, H2) o nulo
+	column hipotesis
+		dataType: string
+		lineageTag: c2e04bec-b6f7-5bb7-82c5-71d893ffe8ab
+		summarizeBy: none
+		sourceColumn: hipotesis
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_simbolo = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(Carpeta & "dim_simbolo.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    // Los nulos llegan como texto vacío: se convierten en null antes de tipar.
+				    SinVacios = Table.TransformColumns(
+				        Encabezados, {}, each if _ = "" then null else _),
+				    Tipado = Table.TransformColumnTypes(SinVacios, {{"simbolo", type text}, {"activo_base", type text}, {"activo_cotizado", type text}, {"hipotesis", type text}}, "en-US")
+				in
+				    Tipado
+
+	annotation PBI_ResultType = Table

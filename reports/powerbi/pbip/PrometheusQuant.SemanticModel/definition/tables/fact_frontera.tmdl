@@ -1,0 +1,58 @@
+/// Optimización con CVaR: retorno esperado y riesgo según el peso en el carry.
+table fact_frontera
+	lineageTag: cb22beca-ee47-5513-9772-e446ad81a3da
+
+	/// Fracción del capital en el carry (el resto, en la stablecoin al 4 %)
+	column peso_carry
+		dataType: double
+		formatString: 0%
+		lineageTag: f23a19ed-8b57-5f57-b026-c64748f71325
+		summarizeBy: none
+		sourceColumn: peso_carry
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Retorno anual esperado de la cartera
+	column retorno_esperado
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 5782c2ee-4e94-5303-a3d7-6b737b873469
+		summarizeBy: sum
+		sourceColumn: retorno_esperado
+
+		annotation SummarizationSetBy = Automatic
+
+	/// CVaR al 95 % de la cartera
+	column cvar95
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 9694ed50-157a-5454-a04c-754a4a23ec06
+		summarizeBy: sum
+		sourceColumn: cvar95
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Si respeta el límite de CVaR
+	column cumple
+		dataType: boolean
+		lineageTag: d18bcb0e-891d-57f6-9e88-0bd18fa9ff87
+		summarizeBy: none
+		sourceColumn: cumple
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_frontera = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(Carpeta & "fact_frontera.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    // Los nulos llegan como texto vacío: se convierten en null antes de tipar.
+				    SinVacios = Table.TransformColumns(
+				        Encabezados, {}, each if _ = "" then null else _),
+				    Tipado = Table.TransformColumnTypes(SinVacios, {{"peso_carry", type number}, {"retorno_esperado", type number}, {"cvar95", type number}, {"cumple", type logical}}, "en-US")
+				in
+				    Tipado
+
+	annotation PBI_ResultType = Table

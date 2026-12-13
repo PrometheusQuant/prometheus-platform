@@ -1,0 +1,105 @@
+/// Informe de calidad de cada tabla silver: filas, huecos y outliers. Única excepción al corte del holdout: describe la disponibilidad de **toda** la historia de silver (hasta 2026-09-30), sin precios, tasas ni retornos.
+table fact_calidad
+	lineageTag: 1035812a-b39a-5dfd-bac7-a062ff4f4540
+
+	/// Tabla silver, p. ej. funding/SOLUSDT (clave)
+	column tabla
+		dataType: string
+		lineageTag: 4a734cce-5669-57bc-9aef-aac4900806bd
+		summarizeBy: none
+		sourceColumn: tabla
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Filas
+	column filas
+		dataType: int64
+		formatString: #,0
+		lineageTag: d2a52596-89bc-5e97-8a6f-81cf38b50d06
+		summarizeBy: sum
+		sourceColumn: filas
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Duplicados idénticos eliminados
+	column duplicados_eliminados
+		dataType: int64
+		formatString: #,0
+		lineageTag: 716e1e90-a6a3-59bb-843b-92c43d778837
+		summarizeBy: sum
+		sourceColumn: duplicados_eliminados
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Huecos detectados (no se imputan)
+	column huecos
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2f3e0687-1ba0-55e8-8a7b-8b0e5569abb6
+		summarizeBy: sum
+		sourceColumn: huecos
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Periodos que faltan dentro de los huecos
+	column periodos_faltantes
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8475e7a3-f946-574a-8b14-9eac1f338b45
+		summarizeBy: sum
+		sourceColumn: periodos_faltantes
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Duración del hueco más largo
+	column hueco_mayor_horas
+		dataType: double
+		lineageTag: 19e21706-7609-5e56-bf5a-ac34e9bb9209
+		summarizeBy: sum
+		sourceColumn: hueco_mayor_horas
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Valores marcados como outlier (no se eliminan)
+	column outliers
+		dataType: int64
+		formatString: #,0
+		lineageTag: 94331555-f70d-5d1d-9acc-29cae13b50a2
+		summarizeBy: sum
+		sourceColumn: outliers
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Primer registro (UTC)
+	column desde
+		dataType: string
+		lineageTag: 56de1332-3c22-5295-a318-b691ec1d340b
+		summarizeBy: none
+		sourceColumn: desde
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Último registro (UTC)
+	column hasta
+		dataType: string
+		lineageTag: bbde5b71-0d9f-507b-8e66-6fc762d7fb1d
+		summarizeBy: none
+		sourceColumn: hasta
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_calidad = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(Carpeta & "fact_calidad.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    // Los nulos llegan como texto vacío: se convierten en null antes de tipar.
+				    SinVacios = Table.TransformColumns(
+				        Encabezados, {}, each if _ = "" then null else _),
+				    Tipado = Table.TransformColumnTypes(SinVacios, {{"tabla", type text}, {"filas", Int64.Type}, {"duplicados_eliminados", Int64.Type}, {"huecos", Int64.Type}, {"periodos_faltantes", Int64.Type}, {"hueco_mayor_horas", type number}, {"outliers", Int64.Type}, {"desde", type text}, {"hasta", type text}}, "en-US")
+				in
+				    Tipado
+
+	annotation PBI_ResultType = Table

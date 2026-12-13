@@ -1,0 +1,57 @@
+/// Retorno diario de cartera de cada configuración del grid, neto de costes.
+table fact_retorno_estrategia
+	lineageTag: 3de61629-bc2e-5de1-bcb2-5c9496129b46
+
+	/// Día UTC al que corresponde el retorno (valoración a las 00:00 del siguiente)
+	column fecha
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: ccb71c5f-9222-5f46-9687-7d331ef05e49
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Configuración
+	column configuracion_id
+		dataType: string
+		lineageTag: abd46956-a445-530c-8d77-14d43f6e62a4
+		summarizeBy: none
+		sourceColumn: configuracion_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Retorno diario neto de costes
+	column retorno
+		dataType: double
+		formatString: 0.000%
+		lineageTag: f93176c1-36fa-59bc-a748-3bdc296be951
+		summarizeBy: sum
+		sourceColumn: retorno
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Capital acumulado partiendo de 1
+	column capital
+		dataType: double
+		lineageTag: 6a6bf605-00b3-5edc-b0cc-0e941702c3c4
+		summarizeBy: sum
+		sourceColumn: capital
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_retorno_estrategia = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(Carpeta & "fact_retorno_estrategia.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    // Los nulos llegan como texto vacío: se convierten en null antes de tipar.
+				    SinVacios = Table.TransformColumns(
+				        Encabezados, {}, each if _ = "" then null else _),
+				    Tipado = Table.TransformColumnTypes(SinVacios, {{"fecha", type date}, {"configuracion_id", type text}, {"retorno", type number}, {"capital", type number}}, "en-US")
+				in
+				    Tipado
+
+	annotation PBI_ResultType = Table

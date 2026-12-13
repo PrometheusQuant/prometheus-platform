@@ -1,0 +1,31 @@
+relationship b52a7b0a-644d-5504-81f1-e8a13dafa752
+	fromColumn: fact_funding_diario.fecha
+	toColumn: dim_fecha.fecha
+
+relationship 48647911-81ca-5fad-b5e7-4fb27658dab2
+	fromColumn: fact_funding_diario.simbolo
+	toColumn: dim_simbolo.simbolo
+
+relationship 21059370-2bf6-5692-84cd-47181c6c0b73
+	fromColumn: fact_mercado_diario.fecha
+	toColumn: dim_fecha.fecha
+
+relationship 4753d79d-9183-5ec9-ae9c-9098286da8e5
+	fromColumn: fact_mercado_diario.simbolo
+	toColumn: dim_simbolo.simbolo
+
+relationship 611a5c0e-0755-5dd5-bcfd-b4143c6e5b83
+	fromColumn: fact_retorno_estrategia.fecha
+	toColumn: dim_fecha.fecha
+
+relationship de8b61e4-3d82-543e-89c6-d55cfe532cd3
+	fromColumn: fact_retorno_estrategia.configuracion_id
+	toColumn: dim_configuracion.configuracion_id
+
+relationship 1616a515-c716-5d0d-b80c-915e5b327e5c
+	fromColumn: fact_desempeno.configuracion_id
+	toColumn: dim_configuracion.configuracion_id
+
+relationship ac8a664b-422f-57f0-a97c-e2904d0d5962
+	fromColumn: fact_metricas_modelo.modelo_id
+	toColumn: dim_modelo.modelo_id

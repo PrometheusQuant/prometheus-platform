@@ -1,0 +1,73 @@
+/// Gates anti-sobreajuste del pre-registro (G1-G4) y su resultado.
+table fact_gates
+	lineageTag: 043d8f86-936d-5bec-b46e-465abd676aba
+
+	/// Hipótesis/gate, p. ej. H2/G1 (clave)
+	column gate_id
+		dataType: string
+		lineageTag: 2baa9173-af42-532a-8ed5-462d999e3b77
+		summarizeBy: none
+		sourceColumn: gate_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Hipótesis
+	column hipotesis
+		dataType: string
+		lineageTag: c49ee2fc-b161-5cf5-997a-54e223e85616
+		summarizeBy: none
+		sourceColumn: hipotesis
+
+		annotation SummarizationSetBy = Automatic
+
+	/// G1 a G4
+	column gate
+		dataType: string
+		lineageTag: fc439b05-80c4-5c87-8e43-bc00c07037a6
+		summarizeBy: none
+		sourceColumn: gate
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Criterio pre-registrado
+	column criterio
+		dataType: string
+		lineageTag: 55ad7dd0-ec6c-5d14-ae46-5fc65d4fd271
+		summarizeBy: none
+		sourceColumn: criterio
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Valor obtenido
+	column valor
+		dataType: double
+		lineageTag: d87a8c40-1dc9-5525-b265-1117d2034be7
+		summarizeBy: sum
+		sourceColumn: valor
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Si cumple el criterio
+	column pasa
+		dataType: boolean
+		lineageTag: 589576a3-e767-57bd-9dbc-9c2961458cf8
+		summarizeBy: none
+		sourceColumn: pasa
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_gates = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(Carpeta & "fact_gates.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    // Los nulos llegan como texto vacío: se convierten en null antes de tipar.
+				    SinVacios = Table.TransformColumns(
+				        Encabezados, {}, each if _ = "" then null else _),
+				    Tipado = Table.TransformColumnTypes(SinVacios, {{"gate_id", type text}, {"hipotesis", type text}, {"gate", type text}, {"criterio", type text}, {"valor", type number}, {"pasa", type logical}}, "en-US")
+				in
+				    Tipado
+
+	annotation PBI_ResultType = Table

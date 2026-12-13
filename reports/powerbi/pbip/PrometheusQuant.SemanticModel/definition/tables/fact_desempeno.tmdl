@@ -1,0 +1,85 @@
+/// Métricas del periodo de desarrollo de la configuración elegida y del benchmark.
+table fact_desempeno
+	lineageTag: 0f66c6b0-3432-5988-b1eb-ae8b2f419c66
+
+	/// Configuración
+	column configuracion_id
+		dataType: string
+		lineageTag: 3499c88f-ede1-54dd-a8e7-889a74003d08
+		summarizeBy: none
+		sourceColumn: configuracion_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Sharpe anualizado
+	column sharpe
+		dataType: double
+		lineageTag: 9c24807d-e382-5082-a3bf-f5d20994b199
+		summarizeBy: sum
+		sourceColumn: sharpe
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Crecimiento anual compuesto
+	column cagr
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 0cf725da-ccec-546e-b034-61fbc0c50626
+		summarizeBy: sum
+		sourceColumn: cagr
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Máxima caída desde un pico (negativa)
+	column max_drawdown
+		dataType: double
+		formatString: 0.00%
+		lineageTag: c84a18ec-7bd9-5c36-9021-c6000b2ce009
+		summarizeBy: sum
+		sourceColumn: max_drawdown
+
+		annotation SummarizationSetBy = Automatic
+
+	/// CAGR / |máximo drawdown|
+	column calmar
+		dataType: double
+		lineageTag: 6c7fb61d-7fe0-5479-803c-06d45583bff9
+		summarizeBy: sum
+		sourceColumn: calmar
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Estadístico t del retorno medio
+	column t_stat
+		dataType: double
+		lineageTag: 83ffd1c7-f2e4-548f-96f2-b59bef2f3bcd
+		summarizeBy: sum
+		sourceColumn: t_stat
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Días evaluados
+	column dias
+		dataType: int64
+		formatString: #,0
+		lineageTag: c08b3b74-8c8d-5c0b-9dd7-d200b0b5fb07
+		summarizeBy: sum
+		sourceColumn: dias
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_desempeno = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(Carpeta & "fact_desempeno.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    // Los nulos llegan como texto vacío: se convierten en null antes de tipar.
+				    SinVacios = Table.TransformColumns(
+				        Encabezados, {}, each if _ = "" then null else _),
+				    Tipado = Table.TransformColumnTypes(SinVacios, {{"configuracion_id", type text}, {"sharpe", type number}, {"cagr", type number}, {"max_drawdown", type number}, {"calmar", type number}, {"t_stat", type number}, {"dias", Int64.Type}}, "en-US")
+				in
+				    Tipado
+
+	annotation PBI_ResultType = Table

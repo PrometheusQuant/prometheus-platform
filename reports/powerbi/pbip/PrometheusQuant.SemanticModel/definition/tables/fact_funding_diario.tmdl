@@ -1,0 +1,76 @@
+/// Funding cobrado o pagado por las posiciones cortas en el perpetuo, por día.
+table fact_funding_diario
+	lineageTag: 653c4c87-75f0-506f-81a2-618dc8e3b3a9
+
+	/// Día UTC de devengo: la liquidación de las 00:00 es del día anterior
+	column fecha
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: a1843165-054e-5662-8514-279e2f979d02
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Par
+	column simbolo
+		dataType: string
+		lineageTag: 40cfe242-e1e2-5374-8f04-6a868feb58a0
+		summarizeBy: none
+		sourceColumn: simbolo
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Suma de las tasas liquidadas en el día (fracción del nocional)
+	column funding_total
+		dataType: double
+		lineageTag: 107a3fb6-d918-5795-bf06-c8db1d43b291
+		summarizeBy: sum
+		sourceColumn: funding_total
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Tasa media por liquidación
+	column funding_medio
+		dataType: double
+		lineageTag: 28a964b8-bd36-5ee7-b1c5-99cfa38a1ba8
+		summarizeBy: sum
+		sourceColumn: funding_medio
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Tasa anualizada media (según el intervalo de cada fila)
+	column funding_anualizado_medio
+		dataType: double
+		formatString: 0.00%
+		lineageTag: b214ee76-80a5-5f04-932c-1858a4a72db5
+		summarizeBy: sum
+		sourceColumn: funding_anualizado_medio
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Número de liquidaciones en el día
+	column liquidaciones
+		dataType: int64
+		formatString: #,0
+		lineageTag: bc61f406-df43-5165-b45f-66a405de02c7
+		summarizeBy: sum
+		sourceColumn: liquidaciones
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_funding_diario = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(Carpeta & "fact_funding_diario.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    // Los nulos llegan como texto vacío: se convierten en null antes de tipar.
+				    SinVacios = Table.TransformColumns(
+				        Encabezados, {}, each if _ = "" then null else _),
+				    Tipado = Table.TransformColumnTypes(SinVacios, {{"fecha", type date}, {"simbolo", type text}, {"funding_total", type number}, {"funding_medio", type number}, {"funding_anualizado_medio", type number}, {"liquidaciones", Int64.Type}}, "en-US")
+				in
+				    Tipado
+
+	annotation PBI_ResultType = Table

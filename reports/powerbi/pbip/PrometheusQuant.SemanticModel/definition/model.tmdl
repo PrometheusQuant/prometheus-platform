@@ -1,0 +1,24 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-ES
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table dim_fecha
+ref table dim_simbolo
+ref table dim_configuracion
+ref table dim_modelo
+ref table fact_funding_diario
+ref table fact_mercado_diario
+ref table fact_retorno_estrategia
+ref table fact_desempeno
+ref table fact_gates
+ref table fact_metricas_modelo
+ref table fact_escenarios
+ref table fact_frontera
+ref table fact_calidad
+ref table Medidas

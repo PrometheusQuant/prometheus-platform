@@ -1,0 +1,6 @@
+/// Carpeta con los CSV de gold, con la barra final. Cámbiela en «Transformar datos >
+/// Administrar parámetros» si copió los datos a otro lugar.
+expression Carpeta = "C:\PrometheusQuant\gold\export\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 857c705e-4284-56f1-b91f-73c20bad12bd
+
+	annotation PBI_ResultType = Text
