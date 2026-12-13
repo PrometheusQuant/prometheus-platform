@@ -62,7 +62,7 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - name: SBOM CycloneDX de la imagen publicada
-        uses: anchore/sbom-action@v0.24.3
+        uses: anchore/sbom-action@v0.24.4
         with:
           image: ${{ env.IMAGEN }}@${{ steps.build.outputs.digest }}
           format: cyclonedx-json
