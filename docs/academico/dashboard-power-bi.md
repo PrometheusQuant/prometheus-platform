@@ -22,6 +22,27 @@ A David o a Boris les queda importar, relacionar, armar las 5 páginas y comprob
 [consultas]: https://github.com/PrometheusQuant/prometheus-platform/blob/develop/reports/powerbi/consultas.pq
 [medidas]: https://github.com/PrometheusQuant/prometheus-platform/blob/develop/reports/powerbi/medidas.dax
 [tema]: https://github.com/PrometheusQuant/prometheus-platform/blob/develop/reports/powerbi/tema-prometheusquant.json
+[pbip]: https://github.com/PrometheusQuant/prometheus-platform/tree/develop/reports/powerbi/pbip
+
+!!! tip "Atajo: el proyecto ya armado (unos 15 minutos)"
+    [`reports/powerbi/pbip/`][pbip] es un proyecto de Power BI (PBIP) **generado desde el código**
+    con `uv run python scripts/powerbi_pbip.py`. Incluye las 13 consultas, el parámetro `Carpeta`,
+    las 8 relaciones, `dim_fecha` marcada como tabla de fechas, las 35 medidas con formato y
+    carpeta, y las 5 páginas con sus visuales. Se probó en Power BI Desktop 2.147 (septiembre de
+    2025): las medidas devuelven los **valores de control** de la sección 8.
+
+    1. Haga la preparación de la sección 1 (pasos 1 a 3: instalar, generar los datos y copiarlos a
+       `C:\PrometheusQuant\gold\export`).
+    2. Copie la carpeta `reports/powerbi/pbip` a Windows, por ejemplo a `C:\PrometheusQuant\pbip`,
+       y abra `PrometheusQuant.pbip` con doble clic.
+    3. Pulse los dos **Actualizar ahora** (*Refresh now*) de las barras amarillas: el primero
+       recalcula la tabla `Medidas` y el segundo carga los CSV.
+    4. Aplique el tema (sección 5) y revise los valores de control (sección 8).
+    5. Si quiere el `.pbix`: **Archivo > Guardar como** y elija el tipo *.pbix*.
+
+    Si cambia `medidas.dax` o el modelo gold, regenere el proyecto en vez de editarlo a mano: un
+    test comprueba que lo guardado en el repo coincide con el generador. Las secciones 2 a 6
+    siguen sirviendo para entender qué hace cada pieza o para armarlo a mano.
 
 !!! note "Sobre los nombres de los menús"
     Se dan en español, con el nombre en inglés entre paréntesis. Los marcados con **(†)** no se

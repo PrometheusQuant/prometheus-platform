@@ -1,0 +1,472 @@
+{
+  "config": "{\"version\": \"5.43\", \"themeCollection\": {}, \"activeSectionIndex\": 0}",
+  "layoutOptimization": 0,
+  "resourcePackages": [],
+  "sections": [
+    {
+      "config": "{}",
+      "displayName": "1. Resumen ejecutivo",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.0,
+      "name": "Seccion0",
+      "ordinal": 0,
+      "visualContainers": [
+        {
+          "x": 10,
+          "y": 10,
+          "z": 0,
+          "width": 300,
+          "height": 70,
+          "config": "{\"name\": \"4ad50ef3f98857b2adfb\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 10, \"z\": 0, \"width\": 300, \"height\": 70}}], \"singleVisual\": {\"visualType\": \"slicer\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"dim_configuracion.hipotesis\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_configuracion\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"hipotesis\"}, \"Name\": \"dim_configuracion.hipotesis\", \"NativeReferenceName\": \"hipotesis\"}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"general\": [{\"properties\": {\"filter\": {\"filter\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"dim_configuracion\", \"Type\": 0}], \"Where\": [{\"Condition\": {\"In\": {\"Expressions\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"hipotesis\"}}], \"Values\": [[{\"Literal\": {\"Value\": \"'H2'\"}}]]}}}]}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Hipótesis'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 320,
+          "y": 10,
+          "z": 1000,
+          "width": 300,
+          "height": 70,
+          "config": "{\"name\": \"a65297051d945d08ab10\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 320, \"y\": 10, \"z\": 1000, \"width\": 300, \"height\": 70}}], \"singleVisual\": {\"visualType\": \"slicer\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"dim_configuracion.configuracion\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_configuracion\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"configuracion\"}, \"Name\": \"dim_configuracion.configuracion\", \"NativeReferenceName\": \"configuracion\"}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"general\": [{\"properties\": {\"filter\": {\"filter\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"dim_configuracion\", \"Type\": 0}], \"Where\": [{\"Condition\": {\"In\": {\"Expressions\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"configuracion\"}}], \"Values\": [[{\"Literal\": {\"Value\": \"'k9-theta20'\"}}]]}}}]}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Configuración'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 630,
+          "y": 10,
+          "z": 2000,
+          "width": 640,
+          "height": 70,
+          "config": "{\"name\": \"3e04ba24a4df5d45b196\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 630, \"y\": 10, \"z\": 2000, \"width\": 640, \"height\": 70}}], \"singleVisual\": {\"visualType\": \"slicer\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"dim_fecha.fecha\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_fecha\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"fecha\"}, \"Name\": \"dim_fecha.fecha\", \"NativeReferenceName\": \"fecha\"}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Between'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Fecha'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 10.0,
+          "y": 90,
+          "z": 3000,
+          "width": 244.0,
+          "height": 110,
+          "config": "{\"name\": \"c8acb63c94d65e918c14\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10.0, \"y\": 90, \"z\": 3000, \"width\": 244.0, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"Medidas.CAGR\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"CAGR\"}, \"Name\": \"Medidas.CAGR\", \"NativeReferenceName\": \"CAGR\"}]}, \"objects\": {\"labels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'CAGR'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 264.0,
+          "y": 90,
+          "z": 4000,
+          "width": 244.0,
+          "height": 110,
+          "config": "{\"name\": \"6b926c7e70685f70945f\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 264.0, \"y\": 90, \"z\": 4000, \"width\": 244.0, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"Medidas.Sharpe anualizado\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Sharpe anualizado\"}, \"Name\": \"Medidas.Sharpe anualizado\", \"NativeReferenceName\": \"Sharpe anualizado\"}]}, \"objects\": {\"labels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Sharpe anualizado'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 518.0,
+          "y": 90,
+          "z": 5000,
+          "width": 244.0,
+          "height": 110,
+          "config": "{\"name\": \"22ee582f77ac5cb79c1d\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 518.0, \"y\": 90, \"z\": 5000, \"width\": 244.0, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"Medidas.Máximo drawdown\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Máximo drawdown\"}, \"Name\": \"Medidas.Máximo drawdown\", \"NativeReferenceName\": \"Máximo drawdown\"}]}, \"objects\": {\"labels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Máximo drawdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 772.0,
+          "y": 90,
+          "z": 6000,
+          "width": 244.0,
+          "height": 110,
+          "config": "{\"name\": \"1a758510267750ba9c9a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 772.0, \"y\": 90, \"z\": 6000, \"width\": 244.0, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"Medidas.Gates (texto)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Gates (texto)\"}, \"Name\": \"Medidas.Gates (texto)\", \"NativeReferenceName\": \"Gates (texto)\"}]}, \"objects\": {\"labels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Gates aprobados (H2)'\"}}}}}]}}}",
+          "filters": "[{\"name\": \"d3dbb4a3d122527aba39\", \"expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"fact_gates\"}}, \"Property\": \"hipotesis\"}}, \"filter\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"fact_gates\", \"Type\": 0}], \"Where\": [{\"Condition\": {\"In\": {\"Expressions\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"hipotesis\"}}], \"Values\": [[{\"Literal\": {\"Value\": \"'H2'\"}}]]}}}]}, \"type\": \"Categorical\", \"howCreated\": 1}]"
+        },
+        {
+          "x": 1026.0,
+          "y": 90,
+          "z": 7000,
+          "width": 244.0,
+          "height": 110,
+          "config": "{\"name\": \"dc8dff8f925a5d288906\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1026.0, \"y\": 90, \"z\": 7000, \"width\": 244.0, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"Medidas.P(pérdida)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"P(pérdida)\"}, \"Name\": \"Medidas.P(pérdida)\", \"NativeReferenceName\": \"P(pérdida)\"}]}, \"objects\": {\"labels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'P(pérdida) sin quiebra del exchange'\"}}}}}]}}}",
+          "filters": "[{\"name\": \"6ae6625ed1c25dcbaa3b\", \"expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"fact_escenarios\"}}, \"Property\": \"escenario\"}}, \"filter\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"fact_escenarios\", \"Type\": 0}], \"Where\": [{\"Condition\": {\"In\": {\"Expressions\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"escenario\"}}], \"Values\": [[{\"Literal\": {\"Value\": \"'sin quiebra del exchange'\"}}]]}}}]}, \"type\": \"Categorical\", \"howCreated\": 1}]"
+        },
+        {
+          "x": 10,
+          "y": 210,
+          "z": 8000,
+          "width": 1260,
+          "height": 310,
+          "config": "{\"name\": \"c0dda3eb0c315138aa15\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 210, \"z\": 8000, \"width\": 1260, \"height\": 310}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Category\": [{\"queryRef\": \"dim_fecha.fecha\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.Capital acumulado\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_fecha\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"fecha\"}, \"Name\": \"dim_fecha.fecha\", \"NativeReferenceName\": \"fecha\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Capital acumulado\"}, \"Name\": \"Medidas.Capital acumulado\", \"NativeReferenceName\": \"Capital acumulado\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Capital acumulado (1 = capital inicial)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 10,
+          "y": 530,
+          "z": 9000,
+          "width": 760,
+          "height": 180,
+          "config": "{\"name\": \"6e69cad3ae6d5a6d823f\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 530, \"z\": 9000, \"width\": 760, \"height\": 180}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"¿Vale la pena el carry? El carry compra spot y vende el perpetuo para cobrar el funding sin apostar al precio.\", \"textStyle\": {\"fontSize\": \"11pt\"}}]}, {\"textRuns\": [{\"value\": \"El protocolo pre-registrado descartó H1 (no pasó los 4 gates) y llevó H2 al holdout. Elija una sola configuración para ver sus métricas: con varias, las tarjetas quedan vacías para no mezclar estrategias.\", \"textStyle\": {\"fontSize\": \"11pt\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 780,
+          "y": 530,
+          "z": 10000,
+          "width": 490,
+          "height": 180,
+          "config": "{\"name\": \"fbeef60bae455bb7a494\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 780, \"y\": 530, \"z\": 10000, \"width\": 490, \"height\": 180}}], \"singleVisual\": {\"visualType\": \"multiRowCard\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"Medidas.Configuración elegida\"}, {\"queryRef\": \"Medidas.Sharpe B1\"}, {\"queryRef\": \"Medidas.CAGR B1\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Configuración elegida\"}, \"Name\": \"Medidas.Configuración elegida\", \"NativeReferenceName\": \"Configuración elegida\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Sharpe B1\"}, \"Name\": \"Medidas.Sharpe B1\", \"NativeReferenceName\": \"Sharpe B1\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"CAGR B1\"}, \"Name\": \"Medidas.CAGR B1\", \"NativeReferenceName\": \"CAGR B1\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Elegida por la CPCV y benchmark B1'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "width": 1280.0
+    },
+    {
+      "config": "{}",
+      "displayName": "2. Datos y calidad",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.0,
+      "name": "Seccion1",
+      "ordinal": 1,
+      "visualContainers": [
+        {
+          "x": 10,
+          "y": 10,
+          "z": 0,
+          "width": 400,
+          "height": 70,
+          "config": "{\"name\": \"98f3bd3339655e0ea39a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 10, \"z\": 0, \"width\": 400, \"height\": 70}}], \"singleVisual\": {\"visualType\": \"slicer\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"dim_simbolo.simbolo\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_simbolo\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"simbolo\"}, \"Name\": \"dim_simbolo.simbolo\", \"NativeReferenceName\": \"simbolo\"}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Símbolo'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 420,
+          "y": 10,
+          "z": 1000,
+          "width": 850,
+          "height": 70,
+          "config": "{\"name\": \"7b897558e768515d91ef\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 420, \"y\": 10, \"z\": 1000, \"width\": 850, \"height\": 70}}], \"singleVisual\": {\"visualType\": \"slicer\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"dim_fecha.fecha\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_fecha\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"fecha\"}, \"Name\": \"dim_fecha.fecha\", \"NativeReferenceName\": \"fecha\"}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Between'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Fecha'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 10.0,
+          "y": 90,
+          "z": 2000,
+          "width": 307.5,
+          "height": 100,
+          "config": "{\"name\": \"eb0378da44f7554ebaa7\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10.0, \"y\": 90, \"z\": 2000, \"width\": 307.5, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"Medidas.Filas en silver\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Filas en silver\"}, \"Name\": \"Medidas.Filas en silver\", \"NativeReferenceName\": \"Filas en silver\"}]}, \"objects\": {\"labels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Filas en silver'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 327.5,
+          "y": 90,
+          "z": 3000,
+          "width": 307.5,
+          "height": 100,
+          "config": "{\"name\": \"8f60ebf29a165799a5f4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 327.5, \"y\": 90, \"z\": 3000, \"width\": 307.5, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"Medidas.Huecos detectados\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Huecos detectados\"}, \"Name\": \"Medidas.Huecos detectados\", \"NativeReferenceName\": \"Huecos detectados\"}]}, \"objects\": {\"labels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Huecos detectados'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 645.0,
+          "y": 90,
+          "z": 4000,
+          "width": 307.5,
+          "height": 100,
+          "config": "{\"name\": \"441325bf541e52c5b4be\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 645.0, \"y\": 90, \"z\": 4000, \"width\": 307.5, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"Medidas.Outliers marcados\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Outliers marcados\"}, \"Name\": \"Medidas.Outliers marcados\", \"NativeReferenceName\": \"Outliers marcados\"}]}, \"objects\": {\"labels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Outliers marcados'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 962.5,
+          "y": 90,
+          "z": 5000,
+          "width": 307.5,
+          "height": 100,
+          "config": "{\"name\": \"ca8b8f7a0ec7553faf0d\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 962.5, \"y\": 90, \"z\": 5000, \"width\": 307.5, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"Medidas.Días incompletos\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Días incompletos\"}, \"Name\": \"Medidas.Días incompletos\", \"NativeReferenceName\": \"Días incompletos\"}]}, \"objects\": {\"labels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Días incompletos'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 10,
+          "y": 200,
+          "z": 6000,
+          "width": 760,
+          "height": 250,
+          "config": "{\"name\": \"f30efe6dc4f4582d9626\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 200, \"z\": 6000, \"width\": 760, \"height\": 250}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Category\": [{\"queryRef\": \"dim_fecha.fecha\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.Funding anualizado medio\"}], \"Series\": [{\"queryRef\": \"dim_simbolo.simbolo\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_fecha\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"dim_simbolo\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"fecha\"}, \"Name\": \"dim_fecha.fecha\", \"NativeReferenceName\": \"fecha\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Funding anualizado medio\"}, \"Name\": \"Medidas.Funding anualizado medio\", \"NativeReferenceName\": \"Funding anualizado medio\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"simbolo\"}, \"Name\": \"dim_simbolo.simbolo\", \"NativeReferenceName\": \"simbolo\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Funding anualizado medio por símbolo'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 780,
+          "y": 200,
+          "z": 7000,
+          "width": 490,
+          "height": 250,
+          "config": "{\"name\": \"1e8f3d53fe01523eb434\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 780, \"y\": 200, \"z\": 7000, \"width\": 490, \"height\": 250}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Category\": [{\"queryRef\": \"dim_simbolo.simbolo\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.Días incompletos\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_simbolo\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"simbolo\"}, \"Name\": \"dim_simbolo.simbolo\", \"NativeReferenceName\": \"simbolo\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Días incompletos\"}, \"Name\": \"Medidas.Días incompletos\", \"NativeReferenceName\": \"Días incompletos\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Días incompletos por símbolo'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 10,
+          "y": 460,
+          "z": 8000,
+          "width": 1260,
+          "height": 200,
+          "config": "{\"name\": \"8a6d1864e34e5ca9b2de\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 460, \"z\": 8000, \"width\": 1260, \"height\": 200}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"fact_calidad.tabla\"}, {\"queryRef\": \"fact_calidad.filas\"}, {\"queryRef\": \"fact_calidad.huecos\"}, {\"queryRef\": \"fact_calidad.periodos_faltantes\"}, {\"queryRef\": \"fact_calidad.hueco_mayor_horas\"}, {\"queryRef\": \"fact_calidad.outliers\"}, {\"queryRef\": \"fact_calidad.desde\"}, {\"queryRef\": \"fact_calidad.hasta\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_calidad\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"tabla\"}, \"Name\": \"fact_calidad.tabla\", \"NativeReferenceName\": \"tabla\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"filas\"}, \"Name\": \"fact_calidad.filas\", \"NativeReferenceName\": \"filas\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"huecos\"}, \"Name\": \"fact_calidad.huecos\", \"NativeReferenceName\": \"huecos\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"periodos_faltantes\"}, \"Name\": \"fact_calidad.periodos_faltantes\", \"NativeReferenceName\": \"periodos_faltantes\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"hueco_mayor_horas\"}, \"Name\": \"fact_calidad.hueco_mayor_horas\", \"NativeReferenceName\": \"hueco_mayor_horas\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"outliers\"}, \"Name\": \"fact_calidad.outliers\", \"NativeReferenceName\": \"outliers\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"desde\"}, \"Name\": \"fact_calidad.desde\", \"NativeReferenceName\": \"desde\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"hasta\"}, \"Name\": \"fact_calidad.hasta\", \"NativeReferenceName\": \"hasta\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Calidad de cada tabla silver'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 10,
+          "y": 665,
+          "z": 9000,
+          "width": 1260,
+          "height": 50,
+          "config": "{\"name\": \"9d67938d19a1569a83ee\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 665, \"z\": 9000, \"width\": 1260, \"height\": 50}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Los huecos se informan, no se rellenan. fact_calidad describe toda la historia de silver (hasta 2026-09-30): es la única tabla que pasa del inicio del holdout, y solo contiene disponibilidad de datos, sin precios ni tasas.\", \"textStyle\": {\"fontSize\": \"11pt\"}}]}]}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "width": 1280.0
+    },
+    {
+      "config": "{}",
+      "displayName": "3. Estrategia frente al benchmark",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.0,
+      "name": "Seccion2",
+      "ordinal": 2,
+      "visualContainers": [
+        {
+          "x": 10,
+          "y": 10,
+          "z": 0,
+          "width": 300,
+          "height": 70,
+          "config": "{\"name\": \"111b8013fde65f3eb412\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 10, \"z\": 0, \"width\": 300, \"height\": 70}}], \"singleVisual\": {\"visualType\": \"slicer\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"dim_configuracion.hipotesis\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_configuracion\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"hipotesis\"}, \"Name\": \"dim_configuracion.hipotesis\", \"NativeReferenceName\": \"hipotesis\"}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"general\": [{\"properties\": {\"filter\": {\"filter\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"dim_configuracion\", \"Type\": 0}], \"Where\": [{\"Condition\": {\"In\": {\"Expressions\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"hipotesis\"}}], \"Values\": [[{\"Literal\": {\"Value\": \"'H2'\"}}]]}}}]}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Hipótesis'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 320,
+          "y": 10,
+          "z": 1000,
+          "width": 300,
+          "height": 70,
+          "config": "{\"name\": \"7ecd05b023875567b3d8\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 320, \"y\": 10, \"z\": 1000, \"width\": 300, \"height\": 70}}], \"singleVisual\": {\"visualType\": \"slicer\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"dim_configuracion.configuracion\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_configuracion\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"configuracion\"}, \"Name\": \"dim_configuracion.configuracion\", \"NativeReferenceName\": \"configuracion\"}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Configuración'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 630,
+          "y": 10,
+          "z": 2000,
+          "width": 640,
+          "height": 70,
+          "config": "{\"name\": \"5a18f61f55245469b73e\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 630, \"y\": 10, \"z\": 2000, \"width\": 640, \"height\": 70}}], \"singleVisual\": {\"visualType\": \"slicer\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"dim_fecha.fecha\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_fecha\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"fecha\"}, \"Name\": \"dim_fecha.fecha\", \"NativeReferenceName\": \"fecha\"}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Between'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Fecha'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 10,
+          "y": 90,
+          "z": 3000,
+          "width": 1260,
+          "height": 260,
+          "config": "{\"name\": \"ac2a50ce5be258e88a7f\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 90, \"z\": 3000, \"width\": 1260, \"height\": 260}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Category\": [{\"queryRef\": \"dim_fecha.fecha\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.Capital acumulado\"}], \"Series\": [{\"queryRef\": \"dim_configuracion.configuracion\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_fecha\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"dim_configuracion\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"fecha\"}, \"Name\": \"dim_fecha.fecha\", \"NativeReferenceName\": \"fecha\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Capital acumulado\"}, \"Name\": \"Medidas.Capital acumulado\", \"NativeReferenceName\": \"Capital acumulado\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"configuracion\"}, \"Name\": \"dim_configuracion.configuracion\", \"NativeReferenceName\": \"configuracion\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Capital acumulado por configuración'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 10,
+          "y": 360,
+          "z": 4000,
+          "width": 760,
+          "height": 200,
+          "config": "{\"name\": \"15e824edaf355d99b1b1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 360, \"z\": 4000, \"width\": 760, \"height\": 200}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"dim_configuracion.configuracion\"}, {\"queryRef\": \"Medidas.CAGR\"}, {\"queryRef\": \"Medidas.Sharpe anualizado\"}, {\"queryRef\": \"Medidas.Volatilidad anual\"}, {\"queryRef\": \"Medidas.Máximo drawdown\"}, {\"queryRef\": \"Medidas.Calmar\"}, {\"queryRef\": \"Medidas.% días con exposición\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_configuracion\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"configuracion\"}, \"Name\": \"dim_configuracion.configuracion\", \"NativeReferenceName\": \"configuracion\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"CAGR\"}, \"Name\": \"Medidas.CAGR\", \"NativeReferenceName\": \"CAGR\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Sharpe anualizado\"}, \"Name\": \"Medidas.Sharpe anualizado\", \"NativeReferenceName\": \"Sharpe anualizado\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Volatilidad anual\"}, \"Name\": \"Medidas.Volatilidad anual\", \"NativeReferenceName\": \"Volatilidad anual\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Máximo drawdown\"}, \"Name\": \"Medidas.Máximo drawdown\", \"NativeReferenceName\": \"Máximo drawdown\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Calmar\"}, \"Name\": \"Medidas.Calmar\", \"NativeReferenceName\": \"Calmar\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"% días con exposición\"}, \"Name\": \"Medidas.% días con exposición\", \"NativeReferenceName\": \"% días con exposición\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Métricas por configuración (periodo filtrado)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 780,
+          "y": 360,
+          "z": 5000,
+          "width": 490,
+          "height": 200,
+          "config": "{\"name\": \"8e836399331753cea01e\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 780, \"y\": 360, \"z\": 5000, \"width\": 490, \"height\": 200}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Category\": [{\"queryRef\": \"dim_configuracion.configuracion_id\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas.Sharpe (research)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_configuracion\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"configuracion_id\"}, \"Name\": \"dim_configuracion.configuracion_id\", \"NativeReferenceName\": \"configuracion_id\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Sharpe (research)\"}, \"Name\": \"Medidas.Sharpe (research)\", \"NativeReferenceName\": \"Sharpe (research)\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Sharpe (research): elegidas y benchmark B1'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 10,
+          "y": 570,
+          "z": 6000,
+          "width": 760,
+          "height": 140,
+          "config": "{\"name\": \"888d8ac8088d5ab7a1aa\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 570, \"z\": 6000, \"width\": 760, \"height\": 140}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"fact_gates.hipotesis\"}, {\"queryRef\": \"fact_gates.gate\"}, {\"queryRef\": \"fact_gates.criterio\"}, {\"queryRef\": \"fact_gates.valor\"}, {\"queryRef\": \"fact_gates.pasa\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_gates\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"hipotesis\"}, \"Name\": \"fact_gates.hipotesis\", \"NativeReferenceName\": \"hipotesis\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"gate\"}, \"Name\": \"fact_gates.gate\", \"NativeReferenceName\": \"gate\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"criterio\"}, \"Name\": \"fact_gates.criterio\", \"NativeReferenceName\": \"criterio\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"valor\"}, \"Name\": \"fact_gates.valor\", \"NativeReferenceName\": \"valor\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"pasa\"}, \"Name\": \"fact_gates.pasa\", \"NativeReferenceName\": \"pasa\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Gates anti-sobreajuste del pre-registro'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 780,
+          "y": 570,
+          "z": 7000,
+          "width": 490,
+          "height": 140,
+          "config": "{\"name\": \"cfabece0d8c154b8bc01\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 780, \"y\": 570, \"z\": 7000, \"width\": 490, \"height\": 140}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"B1 (carry siempre activo) no tiene serie diaria en gold, solo sus métricas en fact_desempeno. Por eso se compara con las medidas «(research)», no con la curva.\", \"textStyle\": {\"fontSize\": \"11pt\"}}]}]}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "width": 1280.0
+    },
+    {
+      "config": "{}",
+      "displayName": "4. Modelo de funding",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.0,
+      "name": "Seccion3",
+      "ordinal": 3,
+      "visualContainers": [
+        {
+          "x": 10,
+          "y": 10,
+          "z": 0,
+          "width": 300,
+          "height": 70,
+          "config": "{\"name\": \"a44f6818775150f9b4f1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 10, \"z\": 0, \"width\": 300, \"height\": 70}}], \"singleVisual\": {\"visualType\": \"slicer\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"dim_modelo.tarea\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_modelo\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"tarea\"}, \"Name\": \"dim_modelo.tarea\", \"NativeReferenceName\": \"tarea\"}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Tarea'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 10.0,
+          "y": 90,
+          "z": 1000,
+          "width": 413.3333333333333,
+          "height": 100,
+          "config": "{\"name\": \"03ef7c03320157b890fc\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10.0, \"y\": 90, \"z\": 1000, \"width\": 413.3333333333333, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"Medidas.Mejor AUC\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Mejor AUC\"}, \"Name\": \"Medidas.Mejor AUC\", \"NativeReferenceName\": \"Mejor AUC\"}]}, \"objects\": {\"labels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Mejor AUC'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 433.3333333333333,
+          "y": 90,
+          "z": 2000,
+          "width": 413.3333333333333,
+          "height": 100,
+          "config": "{\"name\": \"b321b295e4ba5fd88c5a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 433.3333333333333, \"y\": 90, \"z\": 2000, \"width\": 413.3333333333333, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"Medidas.Mejor clasificador\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Mejor clasificador\"}, \"Name\": \"Medidas.Mejor clasificador\", \"NativeReferenceName\": \"Mejor clasificador\"}]}, \"objects\": {\"labels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"13D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Mejor clasificador'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 856.6666666666666,
+          "y": 90,
+          "z": 3000,
+          "width": 413.3333333333333,
+          "height": 100,
+          "config": "{\"name\": \"955ab7ac35525000a2af\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 856.6666666666666, \"y\": 90, \"z\": 3000, \"width\": 413.3333333333333, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"Medidas.Mejor R2\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Mejor R2\"}, \"Name\": \"Medidas.Mejor R2\", \"NativeReferenceName\": \"Mejor R2\"}]}, \"objects\": {\"labels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Mejor R²'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 10,
+          "y": 200,
+          "z": 4000,
+          "width": 760,
+          "height": 360,
+          "config": "{\"name\": \"ba983def11e954f3a094\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 200, \"z\": 4000, \"width\": 760, \"height\": 360}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"dim_modelo.modelo_id\"}, {\"queryRef\": \"dim_modelo.tarea\"}, {\"queryRef\": \"dim_modelo.algoritmo\"}, {\"queryRef\": \"dim_modelo.ajustado\"}, {\"queryRef\": \"fact_metricas_modelo.rmse\"}, {\"queryRef\": \"fact_metricas_modelo.mae\"}, {\"queryRef\": \"fact_metricas_modelo.r2\"}, {\"queryRef\": \"fact_metricas_modelo.auc\"}, {\"queryRef\": \"fact_metricas_modelo.f1\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_modelo\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"fact_metricas_modelo\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"modelo_id\"}, \"Name\": \"dim_modelo.modelo_id\", \"NativeReferenceName\": \"modelo_id\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"tarea\"}, \"Name\": \"dim_modelo.tarea\", \"NativeReferenceName\": \"tarea\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"algoritmo\"}, \"Name\": \"dim_modelo.algoritmo\", \"NativeReferenceName\": \"algoritmo\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"ajustado\"}, \"Name\": \"dim_modelo.ajustado\", \"NativeReferenceName\": \"ajustado\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"rmse\"}, \"Name\": \"fact_metricas_modelo.rmse\", \"NativeReferenceName\": \"rmse\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"mae\"}, \"Name\": \"fact_metricas_modelo.mae\", \"NativeReferenceName\": \"mae\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"r2\"}, \"Name\": \"fact_metricas_modelo.r2\", \"NativeReferenceName\": \"r2\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"auc\"}, \"Name\": \"fact_metricas_modelo.auc\", \"NativeReferenceName\": \"auc\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"f1\"}, \"Name\": \"fact_metricas_modelo.f1\", \"NativeReferenceName\": \"f1\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Métricas de validación walk-forward'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 780,
+          "y": 200,
+          "z": 5000,
+          "width": 490,
+          "height": 360,
+          "config": "{\"name\": \"b8fcc0d437335e7f8126\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 780, \"y\": 200, \"z\": 5000, \"width\": 490, \"height\": 360}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Category\": [{\"queryRef\": \"dim_modelo.algoritmo\", \"active\": true}], \"Y\": [{\"queryRef\": \"Sum(fact_metricas_modelo.auc)\"}], \"Series\": [{\"queryRef\": \"dim_modelo.ajustado\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_modelo\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"fact_metricas_modelo\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"algoritmo\"}, \"Name\": \"dim_modelo.algoritmo\", \"NativeReferenceName\": \"algoritmo\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"auc\"}}, \"Function\": 0}, \"Name\": \"Sum(fact_metricas_modelo.auc)\", \"NativeReferenceName\": \"auc\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"ajustado\"}, \"Name\": \"dim_modelo.ajustado\", \"NativeReferenceName\": \"ajustado\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'AUC por algoritmo (clasificación)'\"}}}}}]}}}",
+          "filters": "[{\"name\": \"0029c01f2900556a9bd4\", \"expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"dim_modelo\"}}, \"Property\": \"tarea\"}}, \"filter\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"dim_modelo\", \"Type\": 0}], \"Where\": [{\"Condition\": {\"In\": {\"Expressions\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"tarea\"}}], \"Values\": [[{\"Literal\": {\"Value\": \"'clasificacion'\"}}]]}}}]}, \"type\": \"Categorical\", \"howCreated\": 1}]"
+        },
+        {
+          "x": 10,
+          "y": 570,
+          "z": 6000,
+          "width": 1260,
+          "height": 80,
+          "config": "{\"name\": \"60c0da8347cd50e89c58\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 570, \"z\": 6000, \"width\": 1260, \"height\": 80}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"El clasificador mejora a la regla simple, pero no se usa para operar sin un pre-registro nuevo (H3): adoptarlo tras verlo funcionar sería sobreajuste.\", \"textStyle\": {\"fontSize\": \"11pt\"}}]}]}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "width": 1280.0
+    },
+    {
+      "config": "{}",
+      "displayName": "5. Riesgo",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.0,
+      "name": "Seccion4",
+      "ordinal": 4,
+      "visualContainers": [
+        {
+          "x": 10,
+          "y": 10,
+          "z": 0,
+          "width": 400,
+          "height": 70,
+          "config": "{\"name\": \"77ef3d93832059df860c\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 10, \"z\": 0, \"width\": 400, \"height\": 70}}], \"singleVisual\": {\"visualType\": \"slicer\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"fact_escenarios.escenario\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_escenarios\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"escenario\"}, \"Name\": \"fact_escenarios.escenario\", \"NativeReferenceName\": \"escenario\"}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"selection\": [{\"properties\": {\"singleSelect\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}], \"general\": [{\"properties\": {\"filter\": {\"filter\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"fact_escenarios\", \"Type\": 0}], \"Where\": [{\"Condition\": {\"In\": {\"Expressions\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"escenario\"}}], \"Values\": [[{\"Literal\": {\"Value\": \"'sin quiebra del exchange'\"}}]]}}}]}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Escenario'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 10.0,
+          "y": 90,
+          "z": 1000,
+          "width": 244.0,
+          "height": 100,
+          "config": "{\"name\": \"f2ed62c5c00e5703b88f\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10.0, \"y\": 90, \"z\": 1000, \"width\": 244.0, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"Medidas.Retorno anual medio simulado\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Retorno anual medio simulado\"}, \"Name\": \"Medidas.Retorno anual medio simulado\", \"NativeReferenceName\": \"Retorno anual medio simulado\"}]}, \"objects\": {\"labels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Retorno anual medio simulado'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 264.0,
+          "y": 90,
+          "z": 2000,
+          "width": 244.0,
+          "height": 100,
+          "config": "{\"name\": \"204ae26a999f5a77a071\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 264.0, \"y\": 90, \"z\": 2000, \"width\": 244.0, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"Medidas.P(pérdida)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"P(pérdida)\"}, \"Name\": \"Medidas.P(pérdida)\", \"NativeReferenceName\": \"P(pérdida)\"}]}, \"objects\": {\"labels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'P(pérdida)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 518.0,
+          "y": 90,
+          "z": 3000,
+          "width": 244.0,
+          "height": 100,
+          "config": "{\"name\": \"63d608a848545e779cbc\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 518.0, \"y\": 90, \"z\": 3000, \"width\": 244.0, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"Medidas.P(rendir menos que el 4 %)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"P(rendir menos que el 4 %)\"}, \"Name\": \"Medidas.P(rendir menos que el 4 %)\", \"NativeReferenceName\": \"P(rendir menos que el 4 %)\"}]}, \"objects\": {\"labels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'P(rendir menos que el 4 %)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 772.0,
+          "y": 90,
+          "z": 4000,
+          "width": 244.0,
+          "height": 100,
+          "config": "{\"name\": \"36bd01b5dbac532b95b5\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 772.0, \"y\": 90, \"z\": 4000, \"width\": 244.0, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"Medidas.CVaR 95 %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"CVaR 95 %\"}, \"Name\": \"Medidas.CVaR 95 %\", \"NativeReferenceName\": \"CVaR 95 %\"}]}, \"objects\": {\"labels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'CVaR 95 %'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1026.0,
+          "y": 90,
+          "z": 5000,
+          "width": 244.0,
+          "height": 100,
+          "config": "{\"name\": \"501f36b6fd215af9b964\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1026.0, \"y\": 90, \"z\": 5000, \"width\": 244.0, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"Medidas.Peso máximo que cumple\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Medidas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Peso máximo que cumple\"}, \"Name\": \"Medidas.Peso máximo que cumple\", \"NativeReferenceName\": \"Peso máximo que cumple\"}]}, \"objects\": {\"labels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Peso máximo en el carry que cumple'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 10,
+          "y": 200,
+          "z": 6000,
+          "width": 620,
+          "height": 360,
+          "config": "{\"name\": \"4948032272d15747843e\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 200, \"z\": 6000, \"width\": 620, \"height\": 360}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Category\": [{\"queryRef\": \"fact_escenarios.escenario\", \"active\": true}], \"Y\": [{\"queryRef\": \"Sum(fact_escenarios.media)\"}, {\"queryRef\": \"Sum(fact_escenarios.mediana)\"}, {\"queryRef\": \"Sum(fact_escenarios.p5)\"}, {\"queryRef\": \"Sum(fact_escenarios.p95)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_escenarios\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"escenario\"}, \"Name\": \"fact_escenarios.escenario\", \"NativeReferenceName\": \"escenario\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"media\"}}, \"Function\": 0}, \"Name\": \"Sum(fact_escenarios.media)\", \"NativeReferenceName\": \"media\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"mediana\"}}, \"Function\": 0}, \"Name\": \"Sum(fact_escenarios.mediana)\", \"NativeReferenceName\": \"mediana\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"p5\"}}, \"Function\": 0}, \"Name\": \"Sum(fact_escenarios.p5)\", \"NativeReferenceName\": \"p5\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"p95\"}}, \"Function\": 0}, \"Name\": \"Sum(fact_escenarios.p95)\", \"NativeReferenceName\": \"p95\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Retorno anual simulado por escenario'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 640,
+          "y": 200,
+          "z": 7000,
+          "width": 630,
+          "height": 360,
+          "config": "{\"name\": \"6fe8a0bf0bb950bfbea8\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 640, \"y\": 200, \"z\": 7000, \"width\": 630, \"height\": 360}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Category\": [{\"queryRef\": \"fact_frontera.peso_carry\", \"active\": true}], \"Y\": [{\"queryRef\": \"Sum(fact_frontera.retorno_esperado)\"}, {\"queryRef\": \"Sum(fact_frontera.cvar95)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_frontera\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"peso_carry\"}, \"Name\": \"fact_frontera.peso_carry\", \"NativeReferenceName\": \"peso_carry\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"retorno_esperado\"}}, \"Function\": 0}, \"Name\": \"Sum(fact_frontera.retorno_esperado)\", \"NativeReferenceName\": \"retorno_esperado\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"cvar95\"}}, \"Function\": 0}, \"Name\": \"Sum(fact_frontera.cvar95)\", \"NativeReferenceName\": \"cvar95\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Frontera: retorno esperado y CVaR según el peso en el carry'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 10,
+          "y": 570,
+          "z": 8000,
+          "width": 1260,
+          "height": 80,
+          "config": "{\"name\": \"58c5639fd87f59788742\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 570, \"z\": 8000, \"width\": 1260, \"height\": 80}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Con un 2 % anual de probabilidad de quiebra del exchange, el carry rinde menos que una stablecoin al 4 %. Por eso el capital por exchange se limita (cap. 6).\", \"textStyle\": {\"fontSize\": \"11pt\"}}]}]}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "width": 1280.0
+    }
+  ]
+}

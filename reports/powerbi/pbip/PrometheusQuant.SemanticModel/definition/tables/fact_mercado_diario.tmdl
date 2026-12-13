@@ -1,0 +1,104 @@
+/// Cierre diario de spot y perpetuo, base y volumen negociado.
+table fact_mercado_diario
+	lineageTag: a4426fab-fe9e-5250-8ee9-e0605dcd0434
+
+	/// Día UTC (open_time de las velas horarias)
+	column fecha
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 3975afca-c91c-554b-851f-dfb9ccd4c944
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Par
+	column simbolo
+		dataType: string
+		lineageTag: dd3cc929-3fa4-5d6a-bfbc-036d66dddd57
+		summarizeBy: none
+		sourceColumn: simbolo
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Último cierre horario del día en spot
+	column cierre_spot
+		dataType: double
+		lineageTag: f248b9bc-5915-5f3e-9244-e99d70fd7610
+		summarizeBy: sum
+		sourceColumn: cierre_spot
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Último cierre horario del día en el perpetuo USDⓈ-M
+	column cierre_perp
+		dataType: double
+		lineageTag: 7e1b7ea7-88e4-50ef-9992-fcee07d418af
+		summarizeBy: sum
+		sourceColumn: cierre_perp
+
+		annotation SummarizationSetBy = Automatic
+
+	/// (cierre_perp - cierre_spot) / cierre_spot
+	column base
+		dataType: double
+		formatString: 0.000%
+		lineageTag: a3738ca6-ffd8-5e46-8723-3255360463e6
+		summarizeBy: sum
+		sourceColumn: base
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Volumen en USDT negociado en spot en el día
+	column volumen_spot_usd
+		dataType: double
+		lineageTag: b70e2796-b080-5e70-bcb8-f4caf9cccb67
+		summarizeBy: sum
+		sourceColumn: volumen_spot_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Volumen en USDT negociado en el perpetuo en el día
+	column volumen_perp_usd
+		dataType: double
+		lineageTag: 1ae7452e-9552-5bb7-bb5e-578834b46847
+		summarizeBy: sum
+		sourceColumn: volumen_perp_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Velas horarias de spot del día (24 si el día está completo)
+	column horas_spot
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5b3587a0-dca8-5d17-b3de-d5ec9d46caf7
+		summarizeBy: sum
+		sourceColumn: horas_spot
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Velas horarias del perpetuo del día (24 si el día está completo)
+	column horas_perp
+		dataType: int64
+		formatString: #,0
+		lineageTag: d4f799be-12d6-51af-b677-4c1c047525b7
+		summarizeBy: sum
+		sourceColumn: horas_perp
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_mercado_diario = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(Carpeta & "fact_mercado_diario.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    // Los nulos llegan como texto vacío: se convierten en null antes de tipar.
+				    SinVacios = Table.TransformColumns(
+				        Encabezados, {}, each if _ = "" then null else _),
+				    Tipado = Table.TransformColumnTypes(SinVacios, {{"fecha", type date}, {"simbolo", type text}, {"cierre_spot", type number}, {"cierre_perp", type number}, {"base", type number}, {"volumen_spot_usd", type number}, {"volumen_perp_usd", type number}, {"horas_spot", Int64.Type}, {"horas_perp", Int64.Type}}, "en-US")
+				in
+				    Tipado
+
+	annotation PBI_ResultType = Table

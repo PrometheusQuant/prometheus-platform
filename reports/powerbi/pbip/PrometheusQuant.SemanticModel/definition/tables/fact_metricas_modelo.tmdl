@@ -1,0 +1,73 @@
+/// Métricas de validación walk-forward; las que no aplican a la tarea quedan nulas.
+table fact_metricas_modelo
+	lineageTag: 92032d97-1ac3-52d8-a7af-fa3e06f96134
+
+	/// Modelo
+	column modelo_id
+		dataType: string
+		lineageTag: bd20f0e4-6587-5bef-a336-e58b33250ca4
+		summarizeBy: none
+		sourceColumn: modelo_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Raíz del error cuadrático medio (regresión)
+	column rmse
+		dataType: double
+		lineageTag: 512ac214-f51e-5f1e-ad39-d5276d01c0d4
+		summarizeBy: sum
+		sourceColumn: rmse
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Error absoluto medio (regresión)
+	column mae
+		dataType: double
+		lineageTag: 55820687-f54f-55ad-bda0-24113e092547
+		summarizeBy: sum
+		sourceColumn: mae
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Coeficiente de determinación (regresión)
+	column r2
+		dataType: double
+		lineageTag: da2e72e3-ce71-5aad-a400-dd662148c270
+		summarizeBy: sum
+		sourceColumn: r2
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Área bajo la curva ROC (clasificación)
+	column auc
+		dataType: double
+		lineageTag: a6ad8e7b-0934-57f1-972f-9287be874a8a
+		summarizeBy: sum
+		sourceColumn: auc
+
+		annotation SummarizationSetBy = Automatic
+
+	/// F1 de la clase de funding alto (clasificación)
+	column f1
+		dataType: double
+		lineageTag: 844a9567-0b3f-5d50-8217-76f1765a490b
+		summarizeBy: sum
+		sourceColumn: f1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_metricas_modelo = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(Carpeta & "fact_metricas_modelo.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    // Los nulos llegan como texto vacío: se convierten en null antes de tipar.
+				    SinVacios = Table.TransformColumns(
+				        Encabezados, {}, each if _ = "" then null else _),
+				    Tipado = Table.TransformColumnTypes(SinVacios, {{"modelo_id", type text}, {"rmse", type number}, {"mae", type number}, {"r2", type number}, {"auc", type number}, {"f1", type number}}, "en-US")
+				in
+				    Tipado
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,127 @@
+/// Distribución del retorno anual simulado del carry según el riesgo del exchange.
+table fact_escenarios
+	lineageTag: b65c221a-1a96-5189-be59-3e851e44149e
+
+	/// Escenario de quiebra del exchange (clave)
+	column escenario
+		dataType: string
+		lineageTag: ccea7368-4e52-58b6-8c7e-57fe08cb1337
+		summarizeBy: none
+		sourceColumn: escenario
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Retorno anual medio
+	column media
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 28efe24b-9445-5b20-adbb-2189713f463b
+		summarizeBy: sum
+		sourceColumn: media
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Retorno anual mediano
+	column mediana
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 5d7128b6-515d-5cb6-8b80-7b57958514ce
+		summarizeBy: sum
+		sourceColumn: mediana
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Percentil 5
+	column p5
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 80ff975c-a86c-56ed-9a75-7895ba081572
+		summarizeBy: sum
+		sourceColumn: p5
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Percentil 95
+	column p95
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 740ce65b-f35f-513e-9401-41043d4281df
+		summarizeBy: sum
+		sourceColumn: p95
+
+		annotation SummarizationSetBy = Automatic
+
+	/// VaR al 95 % (pérdida positiva)
+	column var95
+		dataType: double
+		formatString: 0.00%
+		lineageTag: b59f45c1-5cf4-5908-bf8b-84e869e3b65a
+		summarizeBy: sum
+		sourceColumn: var95
+
+		annotation SummarizationSetBy = Automatic
+
+	/// CVaR al 95 % (pérdida positiva)
+	column cvar95
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 42308cd4-fb69-5d9b-b340-008af8d08a5d
+		summarizeBy: sum
+		sourceColumn: cvar95
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Probabilidad de rendir menos que la stablecoin al 4 %
+	column prob_bajo_hurdle
+		dataType: double
+		formatString: 0.00%
+		lineageTag: aea24be8-498b-5d28-8cd3-1cb9adbe975b
+		summarizeBy: sum
+		sourceColumn: prob_bajo_hurdle
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Probabilidad de perder dinero en el año
+	column prob_perdida
+		dataType: double
+		formatString: 0.00%
+		lineageTag: ec532cea-f3e4-541b-a974-f48394a5dfe7
+		summarizeBy: sum
+		sourceColumn: prob_perdida
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Fracción del tiempo con posición abierta
+	column tiempo_invertido
+		dataType: double
+		formatString: 0.00%
+		lineageTag: cf96af9d-004c-5091-ba47-31e5f85faa0b
+		summarizeBy: sum
+		sourceColumn: tiempo_invertido
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Ciclos de entrada y salida por año
+	column ciclos
+		dataType: double
+		lineageTag: 70dc8fe6-dd01-50d9-8a88-4dcd0227e510
+		summarizeBy: sum
+		sourceColumn: ciclos
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_escenarios = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(Carpeta & "fact_escenarios.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    // Los nulos llegan como texto vacío: se convierten en null antes de tipar.
+				    SinVacios = Table.TransformColumns(
+				        Encabezados, {}, each if _ = "" then null else _),
+				    Tipado = Table.TransformColumnTypes(SinVacios, {{"escenario", type text}, {"media", type number}, {"mediana", type number}, {"p5", type number}, {"p95", type number}, {"var95", type number}, {"cvar95", type number}, {"prob_bajo_hurdle", type number}, {"prob_perdida", type number}, {"tiempo_invertido", type number}, {"ciclos", type number}}, "en-US")
+				in
+				    Tipado
+
+	annotation PBI_ResultType = Table

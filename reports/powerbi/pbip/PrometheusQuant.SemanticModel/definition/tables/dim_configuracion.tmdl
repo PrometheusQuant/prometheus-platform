@@ -1,0 +1,93 @@
+/// Grid pre-registrado del carry (k x θ) y el benchmark B1 de cada hipótesis.
+table dim_configuracion
+	lineageTag: e05f0f4f-570b-56aa-a2b6-dfe6a58590d4
+
+	/// Hipótesis/configuración, p. ej. H2/k9-theta20 (clave)
+	column configuracion_id
+		dataType: string
+		lineageTag: 1e0e5316-af97-5f43-bd2e-0426828ff230
+		summarizeBy: none
+		sourceColumn: configuracion_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// H1 (BTC, ETH) o H2 (SOL, BNB, XRP)
+	column hipotesis
+		dataType: string
+		lineageTag: 226549b4-1147-5b95-849f-79bda26cb50b
+		summarizeBy: none
+		sourceColumn: hipotesis
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Nombre de la configuración, p. ej. k9-theta20 o B1-siempre-activo
+	column configuracion
+		dataType: string
+		lineageTag: a2a07d1c-49b5-5c19-b74e-a28cf03f2f21
+		summarizeBy: none
+		sourceColumn: configuracion
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Liquidaciones promediadas en la señal (k); nulo en B1
+	column ventana_k
+		dataType: int64
+		formatString: #,0
+		lineageTag: f0cc04fa-e3f4-535d-a891-58b78e89afa6
+		summarizeBy: none
+		sourceColumn: ventana_k
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Umbral de entrada anualizado (θ); nulo en B1
+	column umbral_theta
+		dataType: double
+		formatString: 0%
+		lineageTag: 096a1bb9-c974-5525-adc7-1a76f5523e3b
+		summarizeBy: none
+		sourceColumn: umbral_theta
+
+		annotation SummarizationSetBy = Automatic
+
+	/// La configuración que eligió la CPCV
+	column es_seleccionada
+		dataType: boolean
+		lineageTag: 6fcb9ef4-777c-5377-b52f-f11449b5d431
+		summarizeBy: none
+		sourceColumn: es_seleccionada
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Benchmark B1: carry siempre activo
+	column es_benchmark
+		dataType: boolean
+		lineageTag: 01274bd5-4018-5ab4-9d3a-f91760703198
+		summarizeBy: none
+		sourceColumn: es_benchmark
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Sharpe medio de test en la CPCV; nulo en B1
+	column sharpe_cpcv
+		dataType: double
+		lineageTag: c7eb7df6-6bfe-517b-9d41-7fe6166cd6b3
+		summarizeBy: none
+		sourceColumn: sharpe_cpcv
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_configuracion = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(Carpeta & "dim_configuracion.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    // Los nulos llegan como texto vacío: se convierten en null antes de tipar.
+				    SinVacios = Table.TransformColumns(
+				        Encabezados, {}, each if _ = "" then null else _),
+				    Tipado = Table.TransformColumnTypes(SinVacios, {{"configuracion_id", type text}, {"hipotesis", type text}, {"configuracion", type text}, {"ventana_k", Int64.Type}, {"umbral_theta", type number}, {"es_seleccionada", type logical}, {"es_benchmark", type logical}, {"sharpe_cpcv", type number}}, "en-US")
+				in
+				    Tipado
+
+	annotation PBI_ResultType = Table
